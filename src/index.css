@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+
+  --color-accent: #0071e3;
+  --color-accent-hover: #0077ed;
+
+  /* Kept your excellent color palette */
+  --color-green-soft: #34c759;
+  --color-green-bg: #f0faf3;
+  --color-red-soft: #ff3b30;
+  --color-red-bg: #fff2f1;
+  --color-orange-soft: #ff9500;
+  --color-blue-soft: #007aff;
+  --color-purple-soft: #af52de;
+  --color-teal-soft: #5ac8fa;
+  --color-indigo-soft: #5856d6;
+  --color-pink-soft: #ff2d55;
+  --color-mint-soft: #00c7be;
+  --color-yellow-soft: #ffcc00;
+
+  --color-gray-50:  #fbfbfd; /* Slightly lighter, more Apple-like background */
+  --color-gray-100: #f5f5f7;
+  --color-gray-150: #ebebf0;
+  --color-gray-200: #e8e8ed;
+  --color-gray-300: #d2d2d7;
+  --color-gray-400: #aeaeb2;
+  --color-gray-500: #86868b;
+  --color-gray-600: #6e6e73;
+  --color-gray-700: #48484a;
+  --color-gray-800: #27272a;
+  --color-gray-850: #1f1f21;
+  --color-gray-900: #1d1d1f; /* True Apple dark gray */
+  --color-gray-950: #000000; /* Deep black for true dark mode */
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Optimized font features for cleaner typography */
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+}
+
+/* Elegant Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: rgba(0, 0, 0, 0.15); 
+  border-radius: 99px; 
+  border: 2px solid transparent; 
+  background-clip: padding-box; 
+}
+.dark ::-webkit-scrollbar-thumb { 
+  background: rgba(255, 255, 255, 0.2); 
+  border: 2px solid transparent; 
+  background-clip: padding-box; 
+}
+
+/* Ultra Premium Card - Upgraded Shadows and Borders */
+.card {
+  background: #ffffff;
+  border-radius: 32px; /* Smoother, larger radius */
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  /* The "Apple" shadow: highly diffused, subtle, layered */
+  box-shadow: 
+    0 4px 24px -8px rgba(0, 0, 0, 0.04),
+    0 12px 48px -12px rgba(0, 0, 0, 0.06);
+  padding: 2.5rem; /* Massive default padding built-in */
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 32px -8px rgba(0, 0, 0, 0.06),
+    0 24px 64px -12px rgba(0, 0, 0, 0.08);
+}
+
+.dark .card {
+  background: rgba(29, 29, 31, 0.6);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.dark .card:hover {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+/* Inputs */
+.input-apple {
+  background: var(--color-gray-100);
+  border: 1px solid transparent;
+  border-radius: 18px; /* Softer radius for inputs */
+  padding: 1.25rem 1.5rem; /* Luxurious input padding */
+  font-size: 1.0625rem;
+  outline: none;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+.input-apple:hover { background: var(--color-gray-150); }
+.input-apple:focus {
+  background: #fff;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+}
+.dark .input-apple { background: var(--color-gray-800); color: #f5f5f7; }
+.dark .input-apple:hover { background: var(--color-gray-850); }
+.dark .input-apple:focus {
+  background: #000;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.25);
+}
+
+.recharts-wrapper *, .recharts-wrapper *::before, .recharts-wrapper *::after { transition: none !important; }
